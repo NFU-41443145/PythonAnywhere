@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <!-- 麵包屑導覽 (讓使用者知道自己在哪裡) -->
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/events/">活動資訊列表</a></li>
+        <li class="breadcrumb-item active" aria-current="page">{{ event.title }}</li>
+      </ol>
+    </nav>
+
+    <!-- 活動詳細內容卡片 -->
+    <div class="card shadow-sm border-0 mt-3">
+        <div class="card-body p-4 p-md-5">
+            <h2 class="card-title text-primary fw-bold">{{ event.title }}</h2>
+            <h5 class="text-muted mb-4 mt-2">
+                📅 舉辦日期：{{ event.date }}
+            </h5>
+            <hr>
+            <!-- linebreaksbr 可以讓你在後台打的「換行」，在網頁上也乖乖換行 -->
+            <p class="card-text fs-5 mt-4" style="line-height: 1.8;">
+                {{ event.description|linebreaksbr }}
+            </p>
+            
+            <div class="mt-5">
+                <a href="/events/" class="btn btn-secondary">← 返回活動列表</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}

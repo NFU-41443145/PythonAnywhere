@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row align-items-stretch mt-4">
+
+    <!-- 左側大圖區塊 -->
+    <div class="col-lg-5 mb-4 mb-lg-0">
+        <!-- 📝 請把下方 src 裡面的網址換成你的「客棧門口圖片」網址 -->
+        <img src="https://scontent.ftpe4-1.fna.fbcdn.net/v/t39.30808-6/649825681_26291823647121329_2211523546303278571_n.jpg?stp=cp6_dst-jpg_tt6&_nc_cat=105&ccb=1-7&_nc_sid=7b2446&_nc_ohc=KwSEZfhraFQQ7kNvwEO20BY&_nc_oc=Adq_Pr_O_dARE3u5wgcIDg97dBDE-KX49e09uw7zRj9s-TLqhUbBYK5hPLIzBxvVQ8g&_nc_zt=23&_nc_ht=scontent.ftpe4-1.fna&_nc_gid=5a4fSzXvMQBVtc2OhCHJyA&_nc_ss=7a389&oh=00_Af2uSLWkdef3mOwjGnCmYfv6rC1kXtDOrO-NVRaNz9z3OQ&oe=69E7FF3C?text=客棧門口照片" class="img-fluid rounded shadow w-100" style="object-fit: cover; min-height: 400px; height: 100%;" alt="風雲客棧門口">
+    </div>
+
+    <!-- 右側內容區塊 -->
+    <div class="col-lg-7 d-flex flex-column">
+        <!-- 右上方文字 -->
+        <div class="mb-5 mt-3">
+            <h1 class="display-4 fw-bold text-dark">歡迎來到水井村風雲客棧</h1>
+            <p class="fs-4 text-muted mt-3">這裡結合了地方故事、活動推廣與大學社會責任 (USR) 成果。</p>
+        </div>
+
+        <!-- 右下方 3 個活動圓圈 -->
+        <!-- mt-auto 可以把這區塊自動推到最下面對齊 -->
+        <div class="row text-center">
+            {% for event in latest_events %}
+            <div class="col-md-4 mb-3">
+                <div class="d-flex flex-column align-items-center">
+                    <!-- 💡【修改2】加大標題和下方圖片的距離 (mb-3 -> mb-4) -->
+                    <h5 class="fw-bold text-primary mb-4">{{ event.title }}</h5>
+
+                    <!-- 圓形圖片 (rounded-circle) -->
+                    {% if event.image_url %}
+                        <!-- 💡【修改3】把圖片從 150px 放大到 180px -->
+                        <img src="{{ event.image_url }}" class="rounded-circle shadow mb-3" style="width: 180px; height: 180px; object-fit: cover;" alt="{{ event.title }}">
+                    {% else %}
+                        <img src="https://fakeimg.pl/300x300/8ab4f8/ffffff?text=暫無圖片" class="rounded-circle shadow mb-3" style="width: 180px; height: 180px; object-fit: cover;" alt="暫無圖片">
+                    {% endif %}
+
+                    <a href="{% url 'event_detail' event.id %}" class="btn btn-outline-secondary btn-sm">詳細資訊</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock content %}

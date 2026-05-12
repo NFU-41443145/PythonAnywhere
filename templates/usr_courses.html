@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="text-center mb-5">
+    <h2 class="display-5 fw-bold text-success">虎科大 USR x 水井村特色體驗課程</h2>
+    <p class="lead text-muted">結合 AIoT 智慧科技與在地創生，帶領社區居民與學生一同體驗未來科技！</p>
+</div>
+
+<div class="row g-4">
+    <!-- 課程 1：OTTO 機器人 -->
+    <div class="col-md-6">
+        <div class="card h-100 shadow border-0 rounded-4">
+            <!-- 示意圖 -->
+            <img src="https://i.imgur.com/VK16Gk0.jpeg?w=800&q=80" class="card-img-top rounded-top-4" alt="OTTO 機器人" style="height: 250px; object-fit: cover;">
+            <div class="card-body p-4">
+                <span class="badge bg-warning text-dark mb-2">開源科技體驗</span>
+                <h4 class="card-title fw-bold">🤖 OTTO 雙足機器人</h4>
+                <p class="card-text text-muted mt-3">
+                    OTTO 是一個開源的 3D 列印機器人，非常適合做為初學者的程式啟蒙。
+                    在水井村的 USR 課程中，虎科大學生帶領長輩與在地孩童，從組裝到寫出簡單的程式碼，
+                    讓 OTTO 機器人學會走路、跳舞與避開障礙物，輕鬆跨越科技的數位落差！
+                </p>
+            </div>
+            <div class="card-footer bg-white border-0 pb-4 px-4">
+                <button class="btn btn-outline-success w-100">查看課程花絮</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 課程 2：Matrix 機器人 -->
+    <div class="col-md-6">
+        <div class="card h-100 shadow border-0 rounded-4">
+            <!-- 示意圖 -->
+            <img src="https://i.ibb.co/Rp7D3k0v/IMG-3230.jpg?w=800&q=80" class="card-img-top rounded-top-4" alt="Matrix 機器人" style="height: 250px; object-fit: cover;">
+            <div class="card-body p-4">
+                <span class="badge bg-info text-dark mb-2">進階機電整合</span>
+                <h4 class="card-title fw-bold">⚙️ Matrix 機器人</h4>
+                <p class="card-text text-muted mt-3">
+                    Matrix 是一套強大的金屬結構機器人套件。配合 USR 智慧農業與養殖的目標，
+                    我們讓學員操作 Matrix 機器人模擬自動化設備的運作，包含感測器數據讀取、馬達控制等。
+                    透過動手實作，讓社區了解 AIoT 物聯網技術如何實際應用在未來的農業與漁業上。
+                </p>
+            </div>
+            <div class="card-footer bg-white border-0 pb-4 px-4">
+                <button class="btn btn-outline-success w-100">查看課程花絮</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 其他加分項目提示 (不蒜花、姻緣花) -->
+<div class="alert alert-success mt-5 shadow-sm" role="alert">
+    <strong>💡 更多文化體驗課程：</strong> 除了科技機器人，我們也定期舉辦在地特色的「不蒜花」、「水井姻緣花」手作課程，傳承地方歷史記憶！
+</div>
+{% endblock content %}

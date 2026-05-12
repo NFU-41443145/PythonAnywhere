@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>雲林口湖水井村 - 三生共好導覽</title>
+  <!-- 引入 Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    .carousel-item img { height: 400px; object-fit: cover; }
+    .card-img-top { height: 200px; object-fit: cover; }
+    body { background-color: #f4f7f6; }
+  </style>
+</head>
+<body>
+
+  <!-- 1. 功能表 (Navbar) -->
+  <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #1e5955;">
+    <div class="container">
+      <a class="navbar-brand" href="#">💧 水井村：三生共好</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#">🌾 生產 (農業/水產)</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">🦆 生態 (自然環境)</a></li>
+          <li class="nav-item"><a class="nav-link" href="#">🏘️ 生活 (社區文化)</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 2. 輪播圖 (Carousel) - 從資料庫動態生成 -->
+  <div id="villageCarousel" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+      {% for item in carousel_items %}
+      <!-- 第一張必須要有 'active' class -->
+      <div class="carousel-item {% if forloop.first %}active{% endif %}">
+        <img src="{{ item.image_url }}" class="d-block w-100" alt="{{ item.title }}">
+        <div class="carousel-caption d-none d-md-block" style="background-color: rgba(0,0,0,0.5); border-radius: 10px;">
+          <h5>[{{ item.category }}] {{ item.title }}</h5>
+          <p>{{ item.description|truncatechars:50 }}</p>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <button class="carousel-control-prev" type="button" data-bs-target="#villageCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#villageCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    </button>
+  </div>
+
+  <!-- 3. 卡片區 (Cards) - 從資料庫動態生成 -->
+  <div class="container my-5">
+    <h2 class="text-center mb-4" style="color:#1e5955;">水井村服務項目</h2>
+    <div class="row">
+      {% for card in card_items %}
+      <div class="col-md-4 mb-4">
+        <div class="card h-100 shadow-sm">
+          <img src="{{ card.image_url }}" class="card-img-top" alt="{{ card.title }}">
+          <div class="card-body">
+            <span class="badge bg-success mb-2">{{ card.category }}</span>
+            <h5 class="card-title">{{ card.title }}</h5>
+            <p class="card-text text-muted">{{ card.description }}</p>
+          </div>
+          <div class="card-footer bg-white border-top-0">
+            <button class="btn btn-outline-success w-100">了解更多</button>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- 引入 Bootstrap 5 JS (輪播圖需要) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row g-5 align-items-center mt-2">
+
+    <!-- 左側：文字與下方橫圖片 -->
+    <div class="col-md-6">
+        <div class="mb-5">
+            <h2 class="fw-bold text-dark mb-4">介紹風雲客棧</h2>
+            <p class="fs-5 text-muted" style="line-height: 1.8;">
+                「風雲客棧」不僅是一個數位入口平台，更是國立虎尾科技大學深耕在地，所發起的一項<strong class="text-primary">「教育行動計畫」</strong>。我們將水井村的在地文化與大學社會責任（USR）深度結合，專注於永續發展、社區營造與服務學習的核心價值。<br><br>
+
+                本計畫突破傳統教室的框架，以充滿活力的一日營或扎根深厚的長期工作坊為載體。由虎科大的熱血師生走入雲林口湖水井村，與在地居民攜手合作。我們相信<strong class="text-primary">「青銀共創」</strong>的力量，透過年輕世代的科技與創意，結合長輩們的在地智慧，以具體的行動來傳承社區珍貴的歷史與文化。<br><br>
+
+                在這裡，我們不只是記錄故事的旁觀者，更是推動地方創生的參與者。期盼「風雲客棧」能成為水井村永續發展的最佳基地，<strong class="text-success">讓科技服務社會，讓文化生生不息！</strong>
+            </p>
+        </div>
+        <!-- 📝 替換下方 src 為你的「左下角介紹圖片」 -->
+        <img src="https://i.ibb.co/fYzWnhKT/DSC01699.jpg?text=介紹圖片(橫)" class="img-fluid rounded shadow-sm w-100" alt="風雲客棧介紹圖">
+    </div>
+
+    <!-- 右側：直立式大圖片 -->
+    <div class="col-md-6">
+        <!-- 📝 替換下方 src 為你的「右側直立圖片」 -->
+        <img src="https://i.ibb.co/kVDKPthn/DSC01605.jpg?text=介紹圖片(直)" class="img-fluid rounded shadow w-100" style="object-fit: cover; height: 100%; min-height: 500px;" alt="風雲客棧情境圖">
+    </div>
+
+</div>
+{% endblock content %}

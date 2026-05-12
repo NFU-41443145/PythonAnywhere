@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>水井村 - 風雲客棧</title>
+    <!-- 引入 Bootstrap 5 CSS (任務4要求) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; }
+        .navbar-brand { font-weight: bold; letter-spacing: 2px; }
+    </style>
+</head>
+<body>
+
+    <!-- 導覽列 Navbar (每一頁都會出現) -->
+    <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #2c3e50;">
+        <div class="container">
+            <a class="navbar-brand" href="/">🏠 風雲客棧入口平台</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="/">首頁 (Home)</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/about/">關於我們 (About)</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/events/">活動資訊 (Events)</a></li>
+                    <li class="nav-item"><a class="nav-link text-warning fw-bold" href="/usr-courses/">⭐ USR 特色課程</a></li>
+                    <li class="nav-item"><a class="nav-link" href="/contact/">聯絡我們 (Contact)</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 這裡是一個「挖洞」，讓其他繼承的頁面填入內容 -->
+    <div class="container mt-4 mb-5">
+        {% block content %}
+        <!-- 子頁面的內容會塞在這裡 -->
+        {% endblock content %}
+    </div>
+
+    <!-- 頁尾 Footer (每一頁都會出現) -->
+    <footer class="bg-dark text-white text-center py-3 mt-auto">
+        <p class="mb-0">© 2026 虎尾科大 USR x 水井村風雲客棧</p>
+    </footer>
+
+    <!-- 引入 Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

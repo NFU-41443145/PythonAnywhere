@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="row g-5 mt-2">
+
+    <!-- 左側：標題與 Google 地圖 -->
+    <div class="col-lg-5 d-flex flex-column">
+        <h1 class="fw-bold mb-4">聯絡我們</h1>
+        <div class="flex-grow-1">
+            <!-- 這是真實的 Google 地圖 iframe，已經幫你設定好水井村的座標了 -->
+            <iframe src="https://maps.google.com/maps?q=雲林縣口湖鄉水井村&t=&z=14&ie=UTF8&iwloc=&output=embed" class="w-100 rounded shadow h-100" style="min-height: 400px; border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </div>
+
+    <!-- 右側：大寬圖與聯絡資訊 -->
+    <div class="col-lg-7 d-flex flex-column">
+        <!-- 📝 替換下方 src 為你的「聯絡頁面上方寬圖」 -->
+        <img src="https://i.ibb.co/Ng6vKzQk/DSC08989.jpg?text=聯絡頁面寬圖" class="img-fluid w-100 rounded shadow mb-5" style="object-fit: cover; max-height: 250px;" alt="聯絡我們圖片">
+
+        <!-- 兩欄式聯絡資訊 -->
+        <div class="row mb-4 flex-grow-1">
+            <!-- 左欄：永續處 -->
+            <div class="col-md-6 mb-4 mb-md-0">
+                <h5 class="fw-bold border-bottom border-secondary pb-2 mb-3">聯絡虎科永續處</h5>
+                <p class="fs-5 mb-1">📞 電話：</p>
+                <p class="fs-5 ms-4 text-muted">886-5-6313119</p>
+            </div>
+            <!-- 右欄：教授 -->
+            <div class="col-md-6">
+                <h5 class="fw-bold border-bottom border-secondary pb-2 mb-3">聯絡林正敏教授</h5>
+                <p class="fs-5 mb-1">🏢 研究室電話：<br><span class="ms-4 text-muted">05-6313058</span></p>
+                <p class="fs-5 mt-3 mb-1">📧 E-mail：<br><a href="mailto:lcm@nfu.edu.tw" class="ms-4 text-decoration-none">lcm@nfu.edu.tw</a></p>
+            </div>
+        </div>
+
+        <!-- 底部滿版地址區塊 -->
+        <div class="bg-light p-4 rounded shadow-sm mt-auto border-start border-5 border-primary">
+            <h5 class="fw-bold text-dark mb-0">📍 地址：雲林縣口湖鄉水井村</h5>
+        </div>
+    </div>
+
+</div>
+{% endblock content %}
